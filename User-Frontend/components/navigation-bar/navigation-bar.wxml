@@ -1,0 +1,37 @@
+<view class="weui-navigation-bar {{extClass}}">
+  <view class="weui-navigation-bar__inner {{ios ? 'ios' : 'android'}}" style="color: {{color}}; background: {{background}}; height: {{navBarHeight}}px; padding-top: {{statusBarHeight}}px;">
+
+    <!-- 左侧区域 -->
+    <view class='weui-navigation-bar__left'>
+      <block wx:if="{{showBack}}">
+        <view
+          bindtap="back"
+          class="weui-navigation-bar__btn_goback_wrapper"
+          hover-class="weui-active"
+          aria-role="button"
+          aria-label="返回"
+        >
+          <view class="weui-navigation-bar__button weui-navigation-bar__btn_goback"></view>
+        </view>
+      </block>
+    </view>
+
+    <!-- 中间标题：标题栏全宽水平居中 -->
+    <view class='weui-navigation-bar__center'>
+      <view wx:if="{{loading}}" class="weui-navigation-bar__loading" aria-role="alert">
+        <view class="weui-loading" aria-role="img" aria-label="加载中"></view>
+      </view>
+      <block wx:if="{{title}}">
+        <text class="nav-title-text">{{title}}</text>
+      </block>
+      <block wx:else>
+        <slot name="center"></slot>
+      </block>
+    </view>
+
+    <!-- 右侧自定义按钮：贴在胶囊左边 -->
+    <view class='weui-navigation-bar__right' style="right: {{rightBtnRight}}px;">
+      <slot name="right"></slot>
+    </view>
+  </view>
+</view>

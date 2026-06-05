@@ -1,0 +1,111 @@
+/** 全局样式 **/
+page {
+  --primary: #4A90D9;
+  --primary-dark: #357ABD;
+  --success: #52c41a;
+  --warning: #fa8c16;
+  --danger: #f5222d;
+  --gray: #94a3b8;
+  --gray-light: #e2e8f0;
+  --gray-bg: #f5f6f7;
+  --text: #1e293b;
+  --text-secondary: #64748b;
+
+  background-color: var(--gray-bg);
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+  font-size: 28rpx;
+  color: var(--text);
+  box-sizing: border-box;
+}
+
+/* 通用容器 */
+.container {
+  min-height: 100vh;
+  box-sizing: border-box;
+}
+
+/* 卡片 */
+.card {
+  background: #fff;
+  border-radius: 16rpx;
+  padding: 28rpx;
+  margin: 20rpx;
+  box-shadow: 0 2rpx 12rpx rgba(0,0,0,0.04);
+}
+
+/* 按钮 */
+.btn-primary {
+  background: linear-gradient(135deg, #4A90D9, #357ABD);
+  color: #fff;
+  border: none;
+  border-radius: 24rpx;
+  padding: 20rpx 48rpx;
+  font-size: 30rpx;
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.btn-primary:active { opacity: 0.85; }
+.btn-primary::after { border: none; }
+
+.btn-secondary {
+  background: #fff;
+  color: #4A90D9;
+  border: 2rpx solid #4A90D9;
+  border-radius: 24rpx;
+  padding: 20rpx 48rpx;
+  font-size: 30rpx;
+}
+
+.btn-danger {
+  background: linear-gradient(135deg, #ff7875, #f5222d);
+  color: #fff;
+  border: none;
+  border-radius: 24rpx;
+}
+
+/* 工具类 */
+.flex-center { display: flex; align-items: center; justify-content: center; }
+.flex-between { display: flex; align-items: center; justify-content: space-between; }
+
+.text-primary { color: #4A90D9; }
+.text-success { color: #52c41a; }
+.text-warning { color: #fa8c16; }
+.text-danger { color: #f5222d; }
+.text-gray { color: #94a3b8; }
+
+/* 状态标签 */
+.tag {
+  display: inline-block;
+  padding: 4rpx 16rpx;
+  border-radius: 8rpx;
+  font-size: 24rpx;
+  font-weight: 500;
+}
+.tag-success { background: #f6ffed; color: #52c41a; border: 1rpx solid #b7eb8f; }
+.tag-warning { background: #fff7e6; color: #fa8c16; border: 1rpx solid #ffd591; }
+.tag-danger { background: #fff1f0; color: #f5222d; border: 1rpx solid #ffccc7; }
+.tag-info { background: #e6f7ff; color: #1890ff; border: 1rpx solid #91d5ff; }
+.tag-disabled { background: #f8fafc; color: #94a3b8; border: 1rpx solid #e2e8f0; }
+
+/* 空状态 */
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 120rpx 60rpx;
+}
+.empty-icon { font-size: 120rpx; margin-bottom: 24rpx; }
+.empty-title { font-size: 34rpx; font-weight: 600; color: #333; margin-bottom: 12rpx; }
+.empty-desc { font-size: 28rpx; color: #999; margin-bottom: 40rpx; text-align: center; line-height: 1.5; }
+
+/* 加载 */
+.loading-wrap {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 80rpx;
+}

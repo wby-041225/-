@@ -1,0 +1,76 @@
+<navigation-bar title="个人中心" showBack="{{false}}"></navigation-bar>
+
+<view class="profile-container">
+  <!-- 已注册用户：显示个人信息 -->
+  <block wx:if="{{userInfo && userInfo.name}}">
+    <view class="user-card">
+      <view class="avatar-wrap">
+        <text class="avatar-text">{{userInfo.name.charAt(0)}}</text>
+      </view>
+      <view class="user-detail">
+        <text class="user-name">{{userInfo.name}}</text>
+        <text class="user-meta">学号：{{userInfo.student_id || userInfo.studentId || '-'}}</text>
+        <text class="user-meta">手机：{{userInfo.phone || '-'}}</text>
+      </view>
+    </view>
+
+    <!-- 有座位时显示座位信息 -->
+    <view class="section-card" wx:if="{{hasSeat}}">
+      <text class="section-title">当前座位</text>
+      <view class="info-row">
+        <text class="info-label">位置</text>
+        <text class="info-val">{{seatInfo.building_name}} {{seatInfo.room_name}}</text>
+      </view>
+      <view class="info-row">
+        <text class="info-label">座位号</text>
+        <text class="info-val seat-no">{{seatInfo.seat_number}}号</text>
+      </view>
+      <view class="info-row">
+        <text class="info-label">开始时间</text>
+        <text class="info-val">{{startTimeStr}}</text>
+      </view>
+      <view class="info-row">
+        <text class="info-label">状态</text>
+        <text class="info-val {{seatInfo.record_status === 2 ? 'warning' : 'success'}}">
+          {{seatInfo.record_status === 2 ? '暂离中' : '使用中'}}
+        </text>
+      </view>
+      <button class="btn-leave" bindtap="onRelease">离开座位</button>
+    </view>
+
+    <!-- 无座位时显示扫码入口 -->
+    <view class="empty-card" wx:else>
+      <view class="empty-icon">📱</view>
+      <text class="empty-title">扫码占座</text>
+      <text class="empty-desc">扫描自习室座位二维码即可占座</text>
+      <button class="goto-btn" bindtap="onScan">去扫码占座</button>
+    </view>
+  </block>
+
+  <!-- 未注册用户：引导去扫码填写信息 -->
+  <block wx:else>
+    <view class="empty-card">
+      <view class="empty-icon">📝</view>
+      <text class="empty-title">扫码后自动填写</text>
+      <text class="empty-desc">在首页或我的座位中扫描自习室座位二维码，系统将引导您完善个人信息</text>
+    </view>
+  </block>
+
+  <!-- 功能菜单 -->
+  <view class="menu-section">
+    <view class="menu-item" bindtap="onFeedback">
+      <text class="menu-text">意见反馈</text>
+      <text class="menu-arrow">›</text>
+    </view>
+    <view class="menu-item" bindtap="onAbout">
+      <text class="menu-text">关于我们</text>
+      <text class="menu-arrow">›</text>
+    </view>
+  </view>
+
+  <view class="version-info">
+    <text>v1.2.0</text>
+  </view>
+</view>
+
+<tab-bar current="profile"></tab-bar>

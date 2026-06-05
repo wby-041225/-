@@ -1,0 +1,73 @@
+<navigation-bar title="{{roomName}}" showBack="{{true}}"></navigation-bar>
+
+<view class="room-detail-container">
+  <!-- 顶部信息栏 -->
+  <view class="room-header">
+    <view class="room-info-bar">
+      <view class="info-left">
+        <text class="room-name">{{roomName}}</text>
+        <text class="room-time">{{openTime}} - {{closeTime}}</text>
+      </view>
+      <view class="info-right">
+        <view class="available-badge {{availableClass}}">
+          <text class="available-count">{{available}}/{{totalSeats}}</text>
+        </view>
+        <text class="available-label">空余</text>
+      </view>
+    </view>
+
+    <!-- 图例 -->
+    <view class="legend">
+      <view class="legend-item">
+        <view class="legend-dot idle"></view>
+        <text class="legend-text">空闲</text>
+      </view>
+      <view class="legend-item">
+        <view class="legend-dot occupied"></view>
+        <text class="legend-text">占用</text>
+      </view>
+      <view class="legend-item">
+        <view class="legend-dot away"></view>
+        <text class="legend-text">暂离</text>
+      </view>
+      <view class="legend-item">
+        <view class="legend-dot disabled-dot"></view>
+        <text class="legend-text">故障</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 座位平面图 -->
+  <view class="seat-map">
+    <view class="platform">讲台</view>
+    <view class="seats-container">
+      <view class="seat-row" wx:for="{{seats}}" wx:key="row">
+        <view
+          class="seat {{seat.statusCss}} {{seat.isMine ? 'is-mine' : ''}}"
+          wx:for="{{item.seats}}"
+          wx:for-item="seat"
+          wx:key="no"
+          bindtap="onSeatTap"
+          data-no="{{seat.no}}"
+          data-status="{{seat.statusCss}}"
+          data-mine="{{seat.isMine}}"
+        >
+          <text class="seat-no">{{seat.no}}</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 个人信息填写弹窗 -->
+  <user-form show="{{showUserForm}}" bindsuccess="onProfileSaved" bindcancel="onProfileCancel"></user-form>
+
+  <!-- 操作按钮 -->
+  <view class="action-bar">
+    <button class="btn-action" bindtap="onRefresh">
+      <text>🔄 刷新</text>
+    </button>
+    <button class="btn-action primary" bindtap="onScanHere">
+      <text>📷 扫码占座</text>
+    </button>
+  </view>
+</view>

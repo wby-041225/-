@@ -1,0 +1,26 @@
+<view class="tab-bar">
+  <view 
+    class="tab-item {{current === 'seatList' ? 'active' : ''}}"
+    bindtap="switchTab"
+    data-tab="seatList"
+  >
+    <text class="tab-icon">📋</text>
+    <text class="tab-text">座位列表</text>
+  </view>
+  <view 
+    class="tab-item {{current === 'mySeat' ? 'active' : ''}}"
+    bindtap="switchTab"
+    data-tab="mySeat"
+  >
+    <text class="tab-icon">🪑</text>
+    <text class="tab-text">我的座位</text>
+  </view>
+  <view 
+    class="tab-item {{current === 'profile' ? 'active' : ''}}"
+    bindtap="switchTab"
+    data-tab="profile"
+  >
+    <text class="tab-icon">👤</text>
+    <text class="tab-text">个人中心</text>
+  </view>
+</view>

@@ -1,0 +1,217 @@
+.room-detail-container {
+  min-height: 100vh;
+  background: #f5f6f7;
+  padding-bottom: 100rpx;
+}
+
+.room-header {
+  background: #fff;
+  padding: 18rpx 20rpx 12rpx;
+  margin-bottom: 10rpx;
+}
+
+.room-info-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 14rpx;
+}
+
+.room-name {
+  font-size: 36rpx;
+  font-weight: 700;
+  color: #1e293b;
+  display: block;
+}
+
+.room-time {
+  font-size: 24rpx;
+  color: #94a3b8;
+  margin-top: 6rpx;
+  display: block;
+}
+
+.info-right {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.available-badge {
+  padding: 10rpx 28rpx;
+  border-radius: 24rpx;
+  min-width: 120rpx;
+  text-align: center;
+}
+.available-badge.success { background: #eafaf1; border: 2rpx solid #a3e4bc; }
+.available-badge.warning { background: #fef5e7; border: 2rpx solid #f9d89c; }
+.available-badge.danger  { background: #fdedec; border: 2rpx solid #f5b7b1; }
+
+.available-count {
+  font-size: 32rpx;
+  font-weight: 700;
+}
+.available-badge.success .available-count { color: #27ae60; }
+.available-badge.warning .available-count { color: #f39c12; }
+.available-badge.danger  .available-count { color: #e74c3c; }
+
+.available-label {
+  font-size: 22rpx;
+  color: #94a3b8;
+  margin-top: 4rpx;
+}
+
+/* 图例 */
+.legend {
+  display: flex;
+  justify-content: center;
+  gap: 24rpx;
+  flex-wrap: wrap;
+}
+
+.legend-item {
+  display: flex;
+  align-items: center;
+}
+
+.legend-dot {
+  width: 20rpx;
+  height: 20rpx;
+  border-radius: 4rpx;
+  margin-right: 6rpx;
+}
+.legend-dot.idle { background: #b7eb8f; border: 2rpx solid #52c41a; }
+.legend-dot.occupied { background: #ffccc7; border: 2rpx solid #f5222d; }
+.legend-dot.away { background: #ffd591; border: 2rpx solid #fa8c16; }
+.legend-dot.disabled-dot { background: #e2e8f0; border: 2rpx solid #94a3b8; }
+
+.legend-text {
+  font-size: 22rpx;
+  color: #64748b;
+}
+
+/* 座位平面图 */
+.seat-map {
+  background: #fff;
+  padding: 20rpx;
+  margin: 0 16rpx;
+  border-radius: 14rpx;
+  box-shadow: 0 1rpx 6rpx rgba(0,0,0,0.04);
+}
+
+.platform {
+  background: linear-gradient(135deg, #4A90D9, #357ABD);
+  color: #fff;
+  text-align: center;
+  padding: 12rpx;
+  border-radius: 8rpx;
+  margin-bottom: 20rpx;
+  font-size: 24rpx;
+  font-weight: 500;
+  letter-spacing: 2rpx;
+}
+
+.seats-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8rpx;
+}
+
+.seat-row {
+  display: flex;
+  gap: 8rpx;
+}
+
+.seat {
+  width: 64rpx;
+  height: 64rpx;
+  border-radius: 12rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.15s;
+  position: relative;
+}
+
+/* 空闲 - 绿色 */
+.seat.available {
+  background: #f6ffed;
+  border: 2rpx solid #b7eb8f;
+}
+.seat.available .seat-no { color: #389e0d; }
+
+/* 占用 - 红色 */
+.seat.occupied {
+  background: #fff1f0;
+  border: 2rpx solid #ffccc7;
+}
+.seat.occupied .seat-no { color: #cf1322; }
+
+/* 暂离 - 橙色 */
+.seat.away {
+  background: #fff7e6;
+  border: 2rpx solid #ffd591;
+}
+.seat.away .seat-no { color: #d46b08; }
+
+/* 禁用 - 灰色 */
+.seat.disabled {
+  background: #f8fafc;
+  border: 2rpx dashed #cbd5e1;
+}
+.seat.disabled .seat-no { color: #94a3b8; }
+
+/* 我的座位 - 蓝色边框 */
+.seat.is-mine {
+  border: 3rpx solid #4A90D9;
+  box-shadow: 0 0 8rpx rgba(74,144,217,0.3);
+  transform: scale(1.05);
+}
+
+.seat:active {
+  transform: scale(0.93);
+}
+
+.seat-no {
+  font-size: 22rpx;
+  font-weight: 600;
+}
+
+/* 操作按钮 */
+.action-bar {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: #fff;
+  padding: 12rpx 20rpx;
+  padding-bottom: calc(12rpx + env(safe-area-inset-bottom));
+  display: flex;
+  gap: 12rpx;
+  box-shadow: 0 -1rpx 8rpx rgba(0,0,0,0.04);
+}
+
+.btn-action {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 18rpx;
+  border-radius: 20rpx;
+  font-size: 26rpx;
+  border: none;
+  background: #f5f5f5;
+  color: #64748b;
+  font-weight: 500;
+}
+
+.btn-action::after { border: none; }
+
+.btn-action.primary {
+  background: linear-gradient(135deg, #4A90D9, #357ABD);
+  color: #fff;
+  flex: 1.5;
+}
+
+.btn-action:active { opacity: 0.85; }

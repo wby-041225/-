@@ -1,0 +1,65 @@
+<view class="modal {{show ? 'show' : ''}}" catchtap="onClose">
+  <view class="modal-content" catchtap="stopPropagation">
+    <view class="modal-header">
+      <text class="modal-title">完善个人信息</text>
+      <text class="modal-subtitle">首次占座需要填写以下信息</text>
+    </view>
+
+    <view class="modal-body">
+      <view class="form-item">
+        <view class="form-label">
+          <text class="label-icon">👤</text>
+          <text>真实姓名</text>
+        </view>
+        <input
+          class="form-input"
+          type="text"
+          placeholder="请输入真实姓名"
+          placeholder-class="placeholder"
+          value="{{name}}"
+          bindinput="onNameInput"
+        />
+      </view>
+
+      <view class="form-item">
+        <view class="form-label">
+          <text class="label-icon">🎓</text>
+          <text>学号</text>
+        </view>
+        <input
+          class="form-input"
+          type="text"
+          placeholder="请输入学号"
+          placeholder-class="placeholder"
+          value="{{studentId}}"
+          bindinput="onStudentIdInput"
+        />
+      </view>
+
+      <view class="form-item">
+        <view class="form-label">
+          <text class="label-icon">📱</text>
+          <text>手机号</text>
+        </view>
+        <input
+          class="form-input"
+          type="number"
+          placeholder="请输入手机号"
+          placeholder-class="placeholder"
+          value="{{phone}}"
+          bindinput="onPhoneInput"
+        />
+      </view>
+
+      <view class="privacy-tip">
+        <text class="tip-icon">🔒</text>
+        <text class="tip-text">信息仅用于座位管理，不会泄露</text>
+      </view>
+
+      <view class="btn-group">
+        <button class="btn-cancel" bindtap="onClose" data-type="mask">取消</button>
+        <button class="btn-submit" bindtap="onSubmit" loading="{{loading}}">确认并占座</button>
+      </view>
+    </view>
+  </view>
+</view>

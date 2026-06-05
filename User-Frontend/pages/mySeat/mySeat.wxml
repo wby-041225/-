@@ -1,0 +1,100 @@
+<navigation-bar title="我的座位" showBack="{{false}}"></navigation-bar>
+
+<view class="my-seat-container">
+  <block wx:if="{{hasSeat}}">
+    <!-- 座位卡片 -->
+    <view class="seat-card">
+      <view class="card-header">
+        <text class="card-title">当前座位</text>
+        <view class="status-tag {{statusClass}}">
+          <text>{{statusText}}</text>
+        </view>
+      </view>
+
+      <view class="seat-info">
+        <view class="info-row">
+          <text class="label">位置</text>
+          <text class="value">{{seatInfo.building_name}} {{seatInfo.room_name}}</text>
+        </view>
+        <view class="info-row">
+          <text class="label">座位号</text>
+          <text class="value seat-no">{{seatInfo.seat_number}}号</text>
+        </view>
+        <view class="info-row">
+          <text class="label">开始时间</text>
+          <text class="value">{{startTimeStr}}</text>
+        </view>
+        <view class="info-row" wx:if="{{elapsedText}}">
+          <text class="label">已使用</text>
+          <text class="value primary">{{elapsedText}}</text>
+        </view>
+        <view class="info-row">
+          <text class="label">剩余时间</text>
+          <text class="value {{remainWarning ? 'danger' : 'primary'}}">{{remainText}}</text>
+        </view>
+        <view class="info-row" wx:if="{{seatInfo.record_status === 2}}">
+          <text class="label">暂离时间</text>
+          <text class="value warning">{{tempLeaveStr}}</text>
+        </view>
+      </view>
+
+      <!-- 倒计时圆环（暂离时显示） -->
+      <view class="countdown-section" wx:if="{{seatInfo.record_status === 2}}">
+        <view class="countdown-circle">
+          <text class="countdown-num">{{countdownMinutes}}</text>
+          <text class="countdown-unit">分钟</text>
+        </view>
+        <text class="countdown-tip">暂离剩余时间，超时将自动释放座位</text>
+      </view>
+    </view>
+
+    <!-- 操作按钮 -->
+    <view class="action-buttons">
+      <button class="btn-act" bindtap="onRefresh" wx:if="{{seatInfo.record_status !== 2}}">
+        <text>🔄 刷新</text>
+      </button>
+      <button class="btn-act warn" bindtap="onTempLeave" wx:if="{{seatInfo.record_status === 1}}">
+        <text>⏰ 暂离</text>
+      </button>
+      <button class="btn-act success" bindtap="onReturn" wx:if="{{seatInfo.record_status === 2}}">
+        <text>🏃 返回</text>
+      </button>
+      <button class="btn-act danger" bindtap="onRelease">
+        <text>🚪 {{seatInfo.record_status === 2 ? '释放座位' : '离开'}}</text>
+      </button>
+    </view>
+
+    <!-- 使用提示 -->
+    <view class="tips-card">
+      <text class="tips-title">使用说明</text>
+      <view class="tips-list">
+        <view class="tips-item">
+          <text class="tips-dot">•</text>
+          <text class="tips-text">暂离保护：临时离开点击"暂离"，座位保留30分钟</text>
+        </view>
+        <view class="tips-item">
+          <text class="tips-dot">•</text>
+          <text class="tips-text">超时释放：暂离超时或使用超时将自动释放座位</text>
+        </view>
+        <view class="tips-item">
+          <text class="tips-dot">•</text>
+          <text class="tips-text">主动离开：离开时请点击"离开"释放座位</text>
+        </view>
+      </view>
+    </view>
+  </block>
+
+  <!-- 无座位 -->
+  <block wx:else>
+    <view class="empty-state">
+      <view class="empty-icon">🪑</view>
+      <text class="empty-title">暂未占座</text>
+      <text class="empty-desc">请扫描自习室座位上的二维码开始使用</text>
+      <button class="btn-goto" bindtap="onScan">去扫码占座</button>
+    </view>
+  </block>
+</view>
+
+<user-form show="{{showUserForm}}" bindsuccess="onProfileSaved" bindcancel="onProfileCancel"></user-form>
+
+<tab-bar current="mySeat"></tab-bar>
